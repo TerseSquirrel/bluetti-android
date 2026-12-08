@@ -51,6 +51,12 @@ From the command line, point `local.properties` at the SDK (`sdk.dir=/path/to/An
 ./gradlew installDebug                   # onto a connected phone (USB debugging on)
 ```
 
+## Tests
+
+```bash
+./gradlew testDebugUnitTest
+```
+
 The unit tests run on the JVM with no phone or Bluetooth. They include the full ECDH/ECDSA key
 exchange against simulated plain and encrypted stations, and test vectors produced by the Python
 implementation (`tools/gen_vectors.py`) so the Kotlin crypto matches what real stations expect.
@@ -87,4 +93,7 @@ GPL-2.0-or-later (see `LICENSE`). A port of Bluetti Desktop, which is based on
 [bluetti-mac](https://github.com/boglab33/bluetti-mac) (GPL-2.0-or-later), Copyright (C) 2026
 Bohdan Labudiak (boglab33) and bluetti-mac contributors. Register maps and the encryption handshake
 come from [bluetti-bt-lib](https://github.com/Patrick762/bluetti-bt-lib) (MIT), which builds on
-[bluetti_mqtt](https://github.com/nhurman/bluetti_mqtt) (MIT).
+[bluetti_mqtt](https://github.com/nhurman/bluetti_mqtt) (MIT); their notices are in `NOTICE`. The
+AndroidX, Jetpack Compose, Kotlin and kotlinx.coroutines libraries are under the Apache License 2.0
+(`LICENSE-APACHE-2.0.txt`). All three files are bundled into the app and shown under
+Settings › About › Open-source licenses.

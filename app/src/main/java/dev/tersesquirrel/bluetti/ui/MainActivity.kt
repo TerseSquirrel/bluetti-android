@@ -41,7 +41,7 @@ import dev.tersesquirrel.bluetti.BluettiApp
 import dev.tersesquirrel.bluetti.app
 import dev.tersesquirrel.bluetti.ble.BluetoothProblem
 
-enum class Screen { Dashboard, Settings, Details, Registers, Log }
+enum class Screen { Dashboard, Settings, Details, Registers, Log, Licenses }
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -99,6 +99,7 @@ private fun AppRoot(app: BluettiApp) {
         Screen.Details -> DetailsScreen(app, onBack = { screen = Screen.Settings })
         Screen.Registers -> RegistersScreen(app, onBack = { screen = Screen.Settings })
         Screen.Log -> LogScreen(app, onBack = { screen = Screen.Settings })
+        Screen.Licenses -> LicensesScreen(onBack = { screen = Screen.Settings })
     }
 
     BluetoothDialog(app, requestPermissions)

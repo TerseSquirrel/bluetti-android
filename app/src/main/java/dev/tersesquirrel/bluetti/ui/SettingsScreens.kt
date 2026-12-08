@@ -216,6 +216,10 @@ fun SettingsScreen(app: BluettiApp, onBack: () -> Unit, onOpen: (Screen) -> Unit
                         onClick = { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(PROJECT_URL))) },
                         contentPadding = PaddingValues(0.dp),
                     ) { Text(PROJECT_URL.removePrefix("https://")) }
+                    HorizontalDivider(color = Tones.faint)
+                    NavRow("Open-source licenses", "This app's license and the code it builds on") {
+                        onOpen(Screen.Licenses)
+                    }
                 }
             }
             item { Spacer(Modifier.height(24.dp)) }

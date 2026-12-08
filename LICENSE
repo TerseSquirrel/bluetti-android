@@ -1,9 +1,16 @@
-Bluetti Desktop
+Bluetti Monitor for Android
 Copyright (C) 2026 Damon Achey
+
+A port of Bluetti Desktop (https://github.com/tersesquirrel-dev/bluetti-desktop),
+Copyright (C) 2026 Damon Achey, licensed under GPL-2.0-or-later.
 
 Portions are derived from bluetti-mac (https://github.com/boglab33/bluetti-mac),
 Copyright (C) 2026 Bohdan Labudiak (boglab33) and bluetti-mac contributors,
 licensed under GPL-2.0-or-later.
+
+The register maps and the encryption handshake are ported from bluetti-bt-lib
+and bluetti_mqtt, both under the MIT License. Their copyright and permission
+notices are in NOTICE.
 
 This program is free software; you can redistribute it and/or modify it under
 the terms of the GNU General Public License as published by the Free Software

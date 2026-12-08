@@ -4,6 +4,33 @@ plugins {
     alias(libs.plugins.kotlin.compose)
 }
 
+/** Copies the license files from the repository root into the APK's assets. */
+abstract class LicenseAssets : DefaultTask() {
+    @get:InputFiles
+    abstract val licenseFiles: ConfigurableFileCollection
+
+    @get:OutputDirectory
+    abstract val outputDir: DirectoryProperty
+
+    @TaskAction
+    fun copy() {
+        val dir = outputDir.get().asFile
+        dir.deleteRecursively()
+        val target = File(dir, "licenses").apply { mkdirs() }
+        licenseFiles.forEach { it.copyTo(File(target, it.name), overwrite = true) }
+    }
+}
+
+val licenseAssets = tasks.register<LicenseAssets>("licenseAssets") {
+    licenseFiles.from(rootProject.files("LICENSE", "NOTICE", "LICENSE-APACHE-2.0.txt"))
+}
+
+androidComponents {
+    onVariants { variant ->
+        variant.sources.assets?.addGeneratedSourceDirectory(licenseAssets, LicenseAssets::outputDir)
+    }
+}
+
 android {
     namespace = "dev.tersesquirrel.bluetti"
     compileSdk = 35
