@@ -1,0 +1,16 @@
+# Line endings: LF in the repository and the working tree, except Windows scripts.
+* text=auto eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Binary files: no line-ending conversion, no text diff.
+*.jar binary
+*.png binary
+*.jpg binary
+*.webp binary
+*.ico binary
+*.apk binary
+*.aab binary
+*.p12 binary
+*.jks binary
+*.keystore binary
