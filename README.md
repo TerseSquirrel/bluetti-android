@@ -91,7 +91,7 @@ The unit tests run on the JVM with no phone or Bluetooth. They include the full 
 exchange against simulated plain and encrypted stations, and test vectors produced by the Python
 implementation (`tools/gen_vectors.py`) so the Kotlin crypto matches what real stations expect.
 
-The README screenshots are rendered by `ScreenshotTest.kt` (Robolectric), which is skipped in normal
+The README screenshots are rendered by `ScreenshotTest.kt` (Robolectric), which is left out of normal
 runs. To regenerate `docs/screenshot-*.png` after changing the UI:
 
 ```bash

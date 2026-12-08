@@ -82,9 +82,14 @@ android {
         unitTests {
             isIncludeAndroidResources = true
             all { test ->
-                // -PrecordScreenshots makes ScreenshotTest render docs/*.png; skipped otherwise.
+                // -PrecordScreenshots makes ScreenshotTest render docs/*.png; it is excluded otherwise.
                 test.systemProperty("screenshotDir", rootProject.file("docs").absolutePath)
-                if (project.hasProperty("recordScreenshots")) test.systemProperty("recordScreenshots", "true")
+                if (project.hasProperty("recordScreenshots")) {
+                    test.systemProperty("recordScreenshots", "true")
+                } else {
+                    // Robolectric downloads an Android runtime even for skipped tests; leave it out.
+                    test.exclude("**/ScreenshotTest*")
+                }
             }
         }
     }

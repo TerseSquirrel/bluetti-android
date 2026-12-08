@@ -34,7 +34,7 @@ import kotlin.random.Random
  *
  *     ./gradlew testDebugUnitTest --tests '*ScreenshotTest' -PrecordScreenshots --rerun
  *
- * Skipped in normal test runs. The real app uses the phone's dynamic colors; these
+ * Excluded from normal test runs (see app/build.gradle.kts). The real app uses the phone's dynamic colors; these
  * fixed schemes stand in for them.
  */
 @RunWith(RobolectricTestRunner::class)
