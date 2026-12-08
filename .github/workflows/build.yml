@@ -78,8 +78,9 @@ jobs:
     steps:
       - uses: actions/download-artifact@v8
         with:
+          # Only the APK; the test reports are an artifact of this run too.
+          name: bluetti-android.apk
           path: out
-          merge-multiple: true
       - name: Create the GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
