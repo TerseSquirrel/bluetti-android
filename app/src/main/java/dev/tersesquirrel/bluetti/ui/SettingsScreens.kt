@@ -65,7 +65,7 @@ import dev.tersesquirrel.bluetti.monitor.State
 import dev.tersesquirrel.bluetti.protocol.Devices
 import dev.tersesquirrel.bluetti.protocol.formatValue
 
-const val PROJECT_URL = "https://github.com/tersesquirrel-dev/bluetti-android"
+const val PROJECT_URL = "https://github.com/TerseSquirrel/bluetti-android"
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

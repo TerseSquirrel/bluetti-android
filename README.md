@@ -1,7 +1,7 @@
 # Bluetti Monitor for Android
 
 An Android monitor for Bluetti power stations, ported from
-[Bluetti Desktop](https://github.com/tersesquirrel-dev/bluetti-desktop). It talks to the station
+[Bluetti Desktop](https://github.com/TerseSquirrel/bluetti-desktop). It talks to the station
 directly over Bluetooth LE, like the BLUETTI app does. No cloud, no account.
 
 Requires **Android 12 or newer**.
@@ -36,7 +36,7 @@ Unofficial, not affiliated with BLUETTI.
 ## Download
 
 Get `bluetti-android.apk` from the
-[latest release](https://github.com/tersesquirrel-dev/bluetti-android/releases/latest) on your
+[latest release](https://github.com/TerseSquirrel/bluetti-android/releases/latest) on your
 phone and open it. Android asks you to allow installing apps from your browser or file manager the
 first time; allow it, then tap **Install**. Later releases install over it and keep your settings and
 history.
