@@ -46,7 +46,11 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.tersesquirrel.bluetti.BluettiApp
+import dev.tersesquirrel.bluetti.ble.FoundStation
 import dev.tersesquirrel.bluetti.monitor.State
+import dev.tersesquirrel.bluetti.monitor.Status
+import dev.tersesquirrel.bluetti.protocol.History
+import dev.tersesquirrel.bluetti.protocol.Reading
 import dev.tersesquirrel.bluetti.protocol.Devices
 import dev.tersesquirrel.bluetti.protocol.EnumValue
 import dev.tersesquirrel.bluetti.protocol.enumText
@@ -70,7 +74,19 @@ private fun footerStatus(state: State) = when (state) {
     else -> "Not connected"
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
+/** Everything the dashboard shows, so it can also be rendered without a live station. */
+data class DashboardState(
+    val status: Status,
+    val reading: Reading?,
+    val station: FoundStation?,
+    val savedModel: String?,
+    val switches: List<String>,
+    val pending: Set<String>,
+    val chartRange: Int,
+    val interval: Int,
+    val scanning: Boolean,
+)
+
 @Composable
 fun DashboardScreen(app: BluettiApp, onSettings: () -> Unit, permissionCard: @Composable () -> Unit) {
     val monitor = app.monitor
@@ -84,15 +100,72 @@ fun DashboardScreen(app: BluettiApp, onSettings: () -> Unit, permissionCard: @Co
     val interval by app.prefs.interval.collectAsStateWithLifecycle()
     val scanning by monitor.scanning.collectAsStateWithLifecycle()
 
-    val connected = status.state == State.CONNECTED
-    val model = station?.model ?: saved?.model?.takeIf { it.isNotEmpty() }
-    var menu by remember { mutableStateOf(false) }
     var confirmOff by remember { mutableStateOf<Pair<String, String>?>(null) }
     var writeError by remember { mutableStateOf<String?>(null) }
 
     LaunchedEffect(Unit) {
         monitor.writes.collect { if (!it.ok) writeError = it.message }
     }
+
+    DashboardContent(
+        state = DashboardState(
+            status, reading, station, saved?.model?.takeIf { it.isNotEmpty() },
+            switches, pending, chartRange, interval, scanning,
+        ),
+        history = app.history,
+        onSettings = onSettings,
+        onRefresh = app::refresh,
+        onStop = app::stopMonitoring,
+        onChartRange = app.prefs::setChartRange,
+        onSwitch = { field, label, on -> if (on) app.setSwitch(field, true) else confirmOff = field to label },
+        permissionCard = permissionCard,
+    )
+
+    confirmOff?.let { (field, label) ->
+        AlertDialog(
+            onDismissRequest = { confirmOff = null },
+            title = { Text("Turn off?") },
+            text = { Text("Turn off $label? Anything plugged into it loses power.") },
+            confirmButton = {
+                TextButton(onClick = { confirmOff = null; app.setSwitch(field, false) }) { Text("Turn off") }
+            },
+            dismissButton = { TextButton(onClick = { confirmOff = null }) { Text("Cancel") } },
+        )
+    }
+
+    writeError?.let { message ->
+        AlertDialog(
+            onDismissRequest = { writeError = null },
+            title = { Text("Could not switch") },
+            text = { Text(message) },
+            confirmButton = { TextButton(onClick = { writeError = null }) { Text("OK") } },
+        )
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun DashboardContent(
+    state: DashboardState,
+    history: History,
+    onSettings: () -> Unit,
+    onRefresh: () -> Unit,
+    onStop: () -> Unit,
+    onChartRange: (Int) -> Unit,
+    onSwitch: (field: String, label: String, on: Boolean) -> Unit,
+    permissionCard: @Composable () -> Unit = {},
+) {
+    val status = state.status
+    val reading = state.reading
+    val station = state.station
+    val switches = state.switches
+    val pending = state.pending
+    val chartRange = state.chartRange
+    val interval = state.interval
+    val scanning = state.scanning
+    val connected = status.state == State.CONNECTED
+    val model = station?.model ?: state.savedModel
+    var menu by remember { mutableStateOf(false) }
 
     Scaffold(
         topBar = {
@@ -130,11 +203,11 @@ fun DashboardScreen(app: BluettiApp, onSettings: () -> Unit, permissionCard: @Co
                         DropdownMenuItem(
                             text = { Text("Refresh now") },
                             leadingIcon = { Icon(Icons.Default.Refresh, null) },
-                            onClick = { menu = false; app.refresh() },
+                            onClick = { menu = false; onRefresh() },
                         )
                         DropdownMenuItem(
                             text = { Text(if (connected) "Disconnect" else "Stop") },
-                            onClick = { menu = false; app.stopMonitoring() },
+                            onClick = { menu = false; onStop() },
                         )
                     }
                 },
@@ -143,7 +216,7 @@ fun DashboardScreen(app: BluettiApp, onSettings: () -> Unit, permissionCard: @Co
     ) { padding ->
         PullToRefreshBox(
             isRefreshing = scanning,
-            onRefresh = { app.refresh() },
+            onRefresh = onRefresh,
             modifier = Modifier.padding(padding).fillMaxSize(),
         ) {
             Column(
@@ -158,9 +231,9 @@ fun DashboardScreen(app: BluettiApp, onSettings: () -> Unit, permissionCard: @Co
                 Spacer(Modifier.height(16.dp))
                 Section {
                     HistoryChart(
-                        history = app.history,
+                        history = history,
                         rangeIndex = chartRange,
-                        onRangeChange = app.prefs::setChartRange,
+                        onRangeChange = onChartRange,
                         intervalSeconds = interval,
                         revision = reading,
                     )
@@ -204,7 +277,7 @@ fun DashboardScreen(app: BluettiApp, onSettings: () -> Unit, permissionCard: @Co
                                 checked = state == true,
                                 enabled = available && state != null && field !in pending,
                                 onCheckedChange = { on ->
-                                    if (on) app.setSwitch(field, true) else confirmOff = field to label
+                                    onSwitch(field, label, on)
                                 },
                             )
                         }
@@ -216,27 +289,6 @@ fun DashboardScreen(app: BluettiApp, onSettings: () -> Unit, permissionCard: @Co
                 Spacer(Modifier.height(24.dp))
             }
         }
-    }
-
-    confirmOff?.let { (field, label) ->
-        AlertDialog(
-            onDismissRequest = { confirmOff = null },
-            title = { Text("Turn off?") },
-            text = { Text("Turn off $label? Anything plugged into it loses power.") },
-            confirmButton = {
-                TextButton(onClick = { confirmOff = null; app.setSwitch(field, false) }) { Text("Turn off") }
-            },
-            dismissButton = { TextButton(onClick = { confirmOff = null }) { Text("Cancel") } },
-        )
-    }
-
-    writeError?.let { message ->
-        AlertDialog(
-            onDismissRequest = { writeError = null },
-            title = { Text("Could not switch") },
-            text = { Text(message) },
-            confirmButton = { TextButton(onClick = { writeError = null }) { Text("OK") } },
-        )
     }
 }
 

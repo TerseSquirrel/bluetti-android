@@ -31,6 +31,10 @@ androidComponents {
     }
 }
 
+// Release signing comes from the environment (GitHub Actions secrets); without it,
+// release builds are unsigned and debug builds use the local debug key.
+val keystoreFile = System.getenv("ANDROID_KEYSTORE_FILE")?.let(::file)?.takeIf { it.exists() }
+
 android {
     namespace = "dev.tersesquirrel.bluetti"
     compileSdk = 35
@@ -39,12 +43,26 @@ android {
         applicationId = "dev.tersesquirrel.bluetti"
         minSdk = 31 // Android 12: BLUETOOTH_SCAN/CONNECT, no location permission needed
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.1.0"
+        // CI passes these from the tag (v0.2.0 -> 0.2.0) and the run number.
+        versionCode = System.getenv("VERSION_CODE")?.toIntOrNull() ?: 1
+        versionName = System.getenv("VERSION_NAME") ?: "0.1.0"
+    }
+
+    signingConfigs {
+        if (keystoreFile != null) {
+            create("release") {
+                storeFile = keystoreFile
+                storeType = "PKCS12"
+                storePassword = System.getenv("ANDROID_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("ANDROID_KEY_ALIAS")
+                keyPassword = System.getenv("ANDROID_KEYSTORE_PASSWORD")
+            }
+        }
     }
 
     buildTypes {
         release {
+            if (keystoreFile != null) signingConfig = signingConfigs.getByName("release")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
@@ -58,6 +76,17 @@ android {
 
     kotlinOptions {
         jvmTarget = "17"
+    }
+
+    testOptions {
+        unitTests {
+            isIncludeAndroidResources = true
+            all { test ->
+                // -PrecordScreenshots makes ScreenshotTest render docs/*.png; skipped otherwise.
+                test.systemProperty("screenshotDir", rootProject.file("docs").absolutePath)
+                if (project.hasProperty("recordScreenshots")) test.systemProperty("recordScreenshots", "true")
+            }
+        }
     }
 
     buildFeatures {
@@ -83,4 +112,8 @@ dependencies {
 
     testImplementation(libs.junit)
     testImplementation(libs.kotlinx.coroutines.test)
+    testImplementation(libs.robolectric)
+    testImplementation(platform(libs.androidx.compose.bom))
+    testImplementation(libs.androidx.compose.ui.test.junit4)
+    debugImplementation(libs.androidx.compose.ui.test.manifest)
 }

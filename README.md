@@ -6,6 +6,13 @@ directly over Bluetooth LE, like the BLUETTI app does. No cloud, no account.
 
 Requires **Android 12 or newer**.
 
+<p align="center">
+  <img src="docs/screenshot-light.png" alt="Dashboard in the light theme: an Elite 200 V2 at 76%, charging from 412 W of solar while powering 286 W of AC" width="300">
+  &nbsp;
+  <img src="docs/screenshot-dark.png" alt="The same dashboard in the dark theme" width="300">
+</p>
+<p align="center"><sub>Rendered from the app's own UI code with sample readings (see <code>ScreenshotTest.kt</code>). On a phone the colors follow your wallpaper.</sub></p>
+
 - **Dashboard:** battery level, power in (grid, solar/DC) and out (AC, DC/USB) as an animated
   power-flow diagram, time to full/empty, AC mode, charging mode, and the AC and DC output switches
   (turning one off asks first).
@@ -25,6 +32,17 @@ Requires **Android 12 or newer**.
 Unofficial, not affiliated with BLUETTI.
 
 **Close the BLUETTI app first.** A station accepts only one Bluetooth connection at a time.
+
+## Download
+
+Get `bluetti-android.apk` from the
+[latest release](https://github.com/tersesquirrel-dev/bluetti-android/releases/latest) on your
+phone and open it. Android asks you to allow installing apps from your browser or file manager the
+first time; allow it, then tap **Install**. Later releases install over it and keep your settings and
+history.
+
+The app isn't on Google Play. Play Protect may warn that it doesn't recognize the developer;
+choose **Install anyway**.
 
 ## Permissions
 
@@ -51,6 +69,18 @@ From the command line, point `local.properties` at the SDK (`sdk.dir=/path/to/An
 ./gradlew installDebug                   # onto a connected phone (USB debugging on)
 ```
 
+## Releases
+
+Pushing a tag that starts with `v` (for example `git tag v0.2.0 && git push origin v0.2.0`) builds a
+signed release APK and publishes it as a GitHub release. The version name comes from the tag and the
+version code from the workflow run number, so every release can update the one before it.
+`.github/workflows/build.yml` also runs the tests and lint, and builds an APK, on every push and pull
+request.
+
+Release APKs are signed with a key stored in the repository's Actions secrets
+(`ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`). Pull requests from
+forks don't get the secrets and build an unsigned APK.
+
 ## Tests
 
 ```bash
@@ -60,6 +90,13 @@ From the command line, point `local.properties` at the SDK (`sdk.dir=/path/to/An
 The unit tests run on the JVM with no phone or Bluetooth. They include the full ECDH/ECDSA key
 exchange against simulated plain and encrypted stations, and test vectors produced by the Python
 implementation (`tools/gen_vectors.py`) so the Kotlin crypto matches what real stations expect.
+
+The README screenshots are rendered by `ScreenshotTest.kt` (Robolectric), which is skipped in normal
+runs. To regenerate `docs/screenshot-*.png` after changing the UI:
+
+```bash
+./gradlew testDebugUnitTest --tests '*ScreenshotTest' -PrecordScreenshots --rerun
+```
 
 ## How it works
 
