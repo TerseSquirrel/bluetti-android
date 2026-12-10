@@ -1,7 +1,7 @@
-# Bluetti Android
+# Bluetti Monitor for Android
 
 An Android monitor for Bluetti power stations, ported from
-[Bluetti Desktop](https://github.com/TerseSquirrel/bluetti-desktop). It talks to the station
+[Bluetti Monitor for Desktop](https://github.com/TerseSquirrel/bluetti-desktop). It talks to the station
 directly over Bluetooth LE, like the BLUETTI app does. No cloud, no account.
 
 Requires **Android 12 or newer**.
@@ -53,7 +53,7 @@ choose **Install anyway**.
 
 ## Supported stations
 
-The same as Bluetti Desktop: **Elite 200 V2** was tested on hardware. These should work (register
+The same as Bluetti Monitor for Desktop: **Elite 200 V2** was tested on hardware. These should work (register
 maps from [bluetti-bt-lib](https://github.com/Patrick762/bluetti-bt-lib)): AC2A, AC2P, AC50B, AC60,
 AC60P, AC70, AC70P, AC180, AC180P, AC180T, AC200L, AC200M, AC200PL, AC300, AC500, AP300, EB3A, EL10,
 Elite 30 V2, Elite 100 V2, EP500, EP500P, EP600, EP760, EP800, EP2000, Handsfree 1.
@@ -126,7 +126,7 @@ To regenerate the register maps after updating bluetti-bt-lib (from the desktop 
 
 ## Credits and license
 
-GPL-2.0-or-later (see `LICENSE`). A port of Bluetti Desktop, which is based on
+GPL-2.0-or-later (see `LICENSE`). A port of Bluetti Monitor for Desktop, which is based on
 [bluetti-mac](https://github.com/boglab33/bluetti-mac) (GPL-2.0-or-later), Copyright (C) 2026
 Bohdan Labudiak (boglab33) and bluetti-mac contributors. Register maps and the encryption handshake
 come from [bluetti-bt-lib](https://github.com/Patrick762/bluetti-bt-lib) (MIT), which builds on
