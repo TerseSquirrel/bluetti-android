@@ -35,7 +35,7 @@ Unofficial, not affiliated with BLUETTI.
 
 ## Download
 
-Get `bluetti-android-<version>.apk` from the
+Get `bluetti-monitor-<version>.apk` from the
 [latest release](https://github.com/TerseSquirrel/bluetti-android/releases/latest) on your
 phone and open it. Android asks you to allow installing apps from your browser or file manager the
 first time; allow it, then tap **Install**. Later releases install over it and keep your settings and
