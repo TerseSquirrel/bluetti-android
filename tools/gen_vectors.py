@@ -1,4 +1,4 @@
-"""Print the crypto/frame test vectors used in EncryptionTest.kt (run with the desktop venv)."""
+"""Print the crypto/frame test vectors used in EncryptionTest.kt (run with the PC app's venv)."""
 import hashlib
 from bluetti_bt_lib.bluetooth import encryption as E
 from bluetti_bt_lib.registers import ReadableRegisters, WriteableRegister

@@ -123,7 +123,7 @@ object Notifications {
             ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) ==
             PackageManager.PERMISSION_GRANTED
 
-    /** A battery with its fill level, like the desktop tray icon. */
+    /** A battery with its fill level, like the PC tray icon. */
     private fun batteryBitmap(soc: Double?, charging: Boolean): Bitmap {
         val size = 128
         val bmp = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)

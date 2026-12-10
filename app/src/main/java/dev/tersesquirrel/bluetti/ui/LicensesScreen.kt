@@ -40,7 +40,7 @@ private val ENTRIES = listOf(
     LicenseEntry(
         "Bluetti Monitor",
         "GPL-2.0-or-later",
-        "This app. A port of Bluetti Monitor for Desktop; portions derived from bluetti-mac.",
+        "This app. A port of Bluetti Monitor for Linux, Windows and macOS; portions derived from bluetti-mac.",
         "LICENSE",
     ),
     LicenseEntry(

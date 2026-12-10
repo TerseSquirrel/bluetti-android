@@ -36,7 +36,7 @@ import java.io.File
 /**
  * Application-wide state: settings, history and the station monitor. The
  * station keeps being watched while the app is in the background (if enabled),
- * the way the desktop app keeps running in the system tray.
+ * the way the PC app keeps running in the system tray.
  */
 class BluettiApp : Application() {
     lateinit var prefs: Prefs; private set
@@ -186,7 +186,7 @@ class BluettiApp : Application() {
         monitor.setSwitch(field, on)
     }
 
-    /** Stop watching the station (the desktop app's Quit). */
+    /** Stop watching the station (the PC app's Quit). */
     fun stopMonitoring() {
         pausedInBackground = false
         monitor.disconnect()

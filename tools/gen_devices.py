@@ -1,4 +1,4 @@
-"""Generate Kotlin register maps from bluetti-bt-lib (run with the desktop venv)."""
+"""Generate Kotlin register maps from bluetti-bt-lib (run with the PC app's venv)."""
 import enum, sys
 from decimal import Decimal
 from bluetti_bt_lib.devices import DEVICES, DEVICE_NAME_RE

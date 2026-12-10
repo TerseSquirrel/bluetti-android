@@ -15,7 +15,7 @@ import kotlinx.coroutines.launch
 /**
  * Keeps the station connection alive while the app is in the background, with
  * an ongoing notification showing battery level and power: the Android
- * counterpart of the desktop app's tray icon.
+ * counterpart of the PC app's tray icon.
  */
 class MonitorService : LifecycleService() {
 
