@@ -8,7 +8,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
 
-/** Ported from the desktop app's tests/test_core.py. */
+/** Ported from the PC app's tests/test_core.py. */
 class CoreTest {
     @Test
     fun modelFromName() {

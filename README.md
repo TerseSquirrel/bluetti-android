@@ -1,7 +1,7 @@
-# Bluetti Monitor for Android
+# Bluetti Monitor
 
 An Android monitor for Bluetti power stations, ported from
-[Bluetti Monitor for Desktop](https://github.com/TerseSquirrel/bluetti-desktop). It talks to the station
+[Bluetti Monitor for Linux, Windows and macOS](https://github.com/TerseSquirrel/bluetti-desktop). It talks to the station
 directly over Bluetooth LE, like the BLUETTI app does. No cloud, no account.
 
 Requires **Android 12 or newer**.
@@ -19,7 +19,7 @@ Requires **Android 12 or newer**.
 - **History:** input, output and battery level over 15 minutes, 1 hour or 24 hours. Touch and drag
   to read the values at a point in time. Saved on the phone, so the 24 h chart survives restarts.
 - **Background monitoring:** stays connected after you leave the app, with a notification showing
-  battery level and power, plus *Refresh* and *Stop* actions (the desktop app's tray icon). It can be
+  battery level and power, plus *Refresh* and *Stop* actions (the PC app's tray icon). It can be
   turned off in Settings, and then the app disconnects whenever it is closed.
 - **Details:** every field the station reports (grid voltage, eco mode, battery range, firmware...).
 - **Registers:** read raw Modbus registers to explore what your model reports (read-only).
@@ -35,7 +35,7 @@ Unofficial, not affiliated with BLUETTI.
 
 ## Download
 
-Get `bluetti-android-<version>.apk` from the
+Get `bluetti-monitor-<version>.apk` from the
 [latest release](https://github.com/TerseSquirrel/bluetti-android/releases/latest) on your
 phone and open it. Android asks you to allow installing apps from your browser or file manager the
 first time; allow it, then tap **Install**. Later releases install over it and keep your settings and
@@ -53,7 +53,7 @@ choose **Install anyway**.
 
 ## Supported stations
 
-The same as Bluetti Monitor for Desktop: **Elite 200 V2** was tested on hardware. These should work (register
+The same as Bluetti Monitor for Linux, Windows and macOS: **Elite 200 V2** was tested on hardware. These should work (register
 maps from [bluetti-bt-lib](https://github.com/Patrick762/bluetti-bt-lib)): AC2A, AC2P, AC50B, AC60,
 AC60P, AC70, AC70P, AC180, AC180P, AC180T, AC200L, AC200M, AC200PL, AC300, AC500, AP300, EB3A, EL10,
 Elite 30 V2, Elite 100 V2, EP500, EP500P, EP600, EP760, EP800, EP2000, Handsfree 1.
@@ -116,17 +116,17 @@ then signed P-256 public keys, then ECDH) and wraps every frame in AES-CBC.
 - `monitor/StationMonitor.kt`: polls, reconnects with backoff, and exposes state flows.
 - `monitor/MonitorService.kt`: the foreground service and its notification.
 - `ui/`: Jetpack Compose, Material 3 with dynamic color. The power-flow diagram, chart and icons are
-  drawn in code, ported from the desktop app.
+  drawn in code, ported from the PC app.
 
-To regenerate the register maps after updating bluetti-bt-lib (from the desktop project's venv):
+To regenerate the register maps after updating bluetti-bt-lib (from the PC app's venv):
 
 ```bash
-../BluettiDesktop/.venv/bin/python tools/gen_devices.py > app/src/main/java/dev/tersesquirrel/bluetti/protocol/GeneratedDevices.kt
+../bluetti-desktop/.venv/bin/python tools/gen_devices.py > app/src/main/java/dev/tersesquirrel/bluetti/protocol/GeneratedDevices.kt
 ```
 
 ## Credits and license
 
-GPL-2.0-or-later (see `LICENSE`). A port of Bluetti Monitor for Desktop, which is based on
+GPL-2.0-or-later (see `LICENSE`). A port of Bluetti Monitor for Linux, Windows and macOS, which is based on
 [bluetti-mac](https://github.com/boglab33/bluetti-mac) (GPL-2.0-or-later), Copyright (C) 2026
 Bohdan Labudiak (boglab33) and bluetti-mac contributors. Register maps and the encryption handshake
 come from [bluetti-bt-lib](https://github.com/Patrick762/bluetti-bt-lib) (MIT), which builds on

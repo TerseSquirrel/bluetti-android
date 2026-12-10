@@ -63,10 +63,10 @@ jobs:
           mkdir out
           apk=app/build/outputs/apk/release/app-release.apk
           [ -f "$apk" ] || apk=app/build/outputs/apk/release/app-release-unsigned.apk
-          cp "$apk" "out/bluetti-android-$VERSION_NAME.apk"
+          cp "$apk" "out/bluetti-monitor-$VERSION_NAME.apk"
       - uses: actions/upload-artifact@v7
         with:
-          name: bluetti-android-apk
+          name: bluetti-monitor-apk
           path: out/*.apk
 
   release:
@@ -79,7 +79,7 @@ jobs:
       - uses: actions/download-artifact@v8
         with:
           # Only the APK; the test reports are an artifact of this run too.
-          name: bluetti-android-apk
+          name: bluetti-monitor-apk
           path: out
       - name: Create the GitHub release
         env:
@@ -87,5 +87,5 @@ jobs:
         run: |
           gh release create "$GITHUB_REF_NAME" out/* \
             --repo "$GITHUB_REPOSITORY" \
-            --title "Bluetti Monitor for Android $GITHUB_REF_NAME" \
+            --title "Bluetti Monitor $GITHUB_REF_NAME" \
             --generate-notes

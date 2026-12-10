@@ -8,7 +8,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 
-/** Fixed accents, as in the desktop app; neutrals follow the (dynamic) Material theme. */
+/** Fixed accents, as in the PC app; neutrals follow the (dynamic) Material theme. */
 object Accent {
     val Green = Color(0xFF3FC463)   // power in, battery
     val Orange = Color(0xFFF4A03F)  // power out

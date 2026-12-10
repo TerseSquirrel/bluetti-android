@@ -19,7 +19,7 @@ import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
 
-/** Icons drawn in code (ported from the desktop app), so they scale and take any color. */
+/** Icons drawn in code (ported from the PC app), so they scale and take any color. */
 object DrawnIcons {
     private fun stroke(w: Float) = Stroke(width = w, cap = StrokeCap.Round, join = StrokeJoin.Round)
 
