@@ -210,7 +210,7 @@ fun SettingsScreen(app: BluettiApp, onBack: () -> Unit, onOpen: (Screen) -> Unit
                     Spacer(Modifier.height(4.dp))
                     Hint(
                         "Unofficial, not affiliated with BLUETTI. Talks to the station directly over " +
-                            "Bluetooth LE; no cloud, no account. GPL-2.0-or-later. Android port of Bluetti Desktop."
+                            "Bluetooth LE; no cloud, no account. GPL-2.0-or-later. Android port of Bluetti Monitor for Desktop."
                     )
                     TextButton(
                         onClick = { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(PROJECT_URL))) },
