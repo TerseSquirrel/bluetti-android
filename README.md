@@ -1,4 +1,4 @@
-# Bluetti Monitor for Android
+# Bluetti Android
 
 An Android monitor for Bluetti power stations, ported from
 [Bluetti Desktop](https://github.com/TerseSquirrel/bluetti-desktop). It talks to the station
